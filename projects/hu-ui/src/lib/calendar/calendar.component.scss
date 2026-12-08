@@ -143,7 +143,7 @@
 
   &--today {
     font-weight: 700;
-    color: var(--hu-primary);
+    color: var(--hu-primary-text);
 
     &::after {
       content: '';
@@ -236,7 +236,7 @@
 
   &--current {
     font-weight: 700;
-    color: var(--hu-primary);
+    color: var(--hu-primary-text);
   }
 
   &[aria-selected='true'] {

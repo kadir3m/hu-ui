@@ -27,7 +27,7 @@ type PageItem = number | 'gap-start' | 'gap-end';
       <span class="hu-paginator__range">{{ rangeLabel() }}</span>
     </div>
 
-    <nav class="hu-paginator__pages" aria-label="Sayfalama">
+    <nav class="hu-paginator__pages" [attr.aria-label]="ariaLabel()">
       <button hu-button variant="ghost" size="sm" iconOnly aria-label="Önceki sayfa" [disabled]="pageIndex() === 0" (click)="goTo(pageIndex() - 1)">
         <hu-icon name="chevron-left" [size]="16" />
       </button>
@@ -97,6 +97,8 @@ type PageItem = number | 'gap-start' | 'gap-end';
 })
 export class HuPaginator {
   readonly length = input.required<number>();
+  /** Sayfalama bölgesinin adı; aynı sayfada birden fazla sayfalama varsa farklı verin. */
+  readonly ariaLabel = input('Sayfalama');
   readonly pageIndex = model(0);
   readonly pageSize = model(10);
   readonly pageSizeOptions = input<number[]>([10, 25, 50]);

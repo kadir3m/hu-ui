@@ -41,7 +41,9 @@ export class HuDialogFooter {}
       #dialog
       class="hu-dialog"
       [attr.data-size]="size()"
-      [attr.aria-labelledby]="titleId"
+      [attr.aria-labelledby]="title() ? titleId : null"
+      [attr.aria-label]="title() ? null : ariaLabel() || null"
+      [attr.aria-describedby]="description() ? descriptionId : null"
       (close)="onNativeClose()"
       (cancel)="onCancel($event)"
       (mousedown)="onMouseDown($event)"
@@ -52,7 +54,7 @@ export class HuDialogFooter {}
           <div>
             <h2 class="hu-dialog__title" [id]="titleId">{{ title() }}</h2>
             @if (description()) {
-              <p class="hu-dialog__description">{{ description() }}</p>
+              <p class="hu-dialog__description" [id]="descriptionId">{{ description() }}</p>
             }
           </div>
           <button type="button" class="hu-dialog__close" aria-label="Kapat" (click)="close()">
@@ -73,12 +75,15 @@ export class HuDialog {
   readonly open = model(false);
   readonly title = input('');
   readonly description = input<string>();
+  /** Başlık (`title`) verilmediğinde ekran okuyucunun pencereyi adlandırması için zorunlu sayın. */
+  readonly ariaLabel = input<string>();
   readonly size = input<HuDialogSize>('md');
   readonly closeOnBackdrop = input(true, { transform: booleanAttribute });
   readonly closeOnEsc = input(true, { transform: booleanAttribute });
   readonly closed = output<void>();
 
   protected readonly titleId = huUniqueId('hu-dialog-title');
+  protected readonly descriptionId = huUniqueId('hu-dialog-desc');
   protected pointerDownOnBackdrop = false;
   private readonly dialogRef = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 

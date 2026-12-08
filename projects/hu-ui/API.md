@@ -271,11 +271,34 @@ Label, yardım metni ve hata mesajını bir kontrol etrafında toplar. İçine `
 
 Hata mesajı, kontrol geçersizse **ve** kullanıcı alana dokunduysa (touched/dirty) görünür.
 
+Erişilebilirlik: etiket içteki kontrole bağlanır ve ekran okuyucu alanı etiketiyle okur. Bu, select,
+radio grubu ve editor gibi `<label for>` ile bağlanamayan kontrollerde de geçerlidir. `required`
+verilmişse kontrol "zorunlu" olarak bildirilir; yıldızın kendisi ekran okuyucudan gizlidir. Hata
+mesajı ve yardım metni `aria-describedby` ile okunur. Kendi kontrolünüzü yazıyorsanız `HU_FORM_FIELD`
+üzerinden `labelId()` ve `required()` değerlerini kullanın.
+
 ```html
 <hu-form-field label="E-posta" hint="Kurumsal adresinizi kullanın" required>
   <hu-icon huPrefix name="mail" [size]="16" />
   <input huInput type="email" formControlName="email" />
 </hu-form-field>
+```
+
+#### huFocusInvalid
+
+Form geçersizken gönderilirse tüm alanları dokunulmuş sayar, böylece hatalar görünür. Ardından ilk
+hatalı alana kaydırır ve odaklanır; ekran okuyucu alanın adını ve hata mesajını okur. Uzun formlarda
+ve anketlerde eksik alanı bulmayı sağlar. `HU_FORM_FIELD_IMPORTS` içindedir.
+
+```html
+<form [formGroup]="form" huFocusInvalid (ngSubmit)="save()">…</form>
+```
+
+```ts
+save() {
+  if (this.form.invalid) return; // odak zaten ilk hatalı alanda
+  …
+}
 ```
 
 ### hu-checkbox
@@ -1053,6 +1076,7 @@ getirin ve `totalRecords` ile toplam kaydı bildirin.
 | --- | --- | --- | --- |
 | `length` | `number` | **zorunlu** | Toplam kayıt sayısı |
 | `pageSizeOptions` | `number[]` | `[10, 25, 50]` | "Sayfa başına" seçenekleri (tek eleman verilirse seçici gizlenir) |
+| `ariaLabel` | `string` | `'Sayfalama'` | Sayfalama bölgesinin adı; aynı sayfada birden fazla sayfalama varsa farklı verin |
 
 | Model | Tip | Varsayılan | Açıklama |
 | --- | --- | --- | --- |
@@ -1516,8 +1540,9 @@ Modal pencere; native `<dialog>` kullanır (odak hapsi ve Esc hazır gelir).
 
 | Input | Tip | Varsayılan | Açıklama |
 | --- | --- | --- | --- |
-| `title` | `string` | `''` | Başlık |
-| `description` | `string` | — | Başlığın altındaki açıklama |
+| `title` | `string` | `''` | Başlık; ekran okuyucu pencereyi bu adla okur |
+| `description` | `string` | — | Başlığın altındaki açıklama; pencere açılınca okunur |
+| `ariaLabel` | `string` | — | `title` vermediğinizde pencerenin adı (verin; yoksa pencere adsız okunur) |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Genişlik (24 / 32 / 44 / 60 rem) |
 | `closeOnBackdrop` | `boolean` | `true` | Dışarı tıklayınca kapansın |
 | `closeOnEsc` | `boolean` | `true` | Esc ile kapansın |
@@ -1783,7 +1808,7 @@ Bütün renk ve ölçüler CSS değişkenidir. Stil import'unun **altında** `:r
 
 | Grup | Değişkenler |
 | --- | --- |
-| Marka | `--hu-primary`, `--hu-primary-hover`, `--hu-primary-active`, `--hu-primary-fg`, `--hu-primary-soft`, `--hu-primary-soft-hover`, `--hu-primary-soft-fg` |
+| Marka | `--hu-primary`, `--hu-primary-hover`, `--hu-primary-active`, `--hu-primary-fg`, `--hu-primary-text`, `--hu-primary-soft`, `--hu-primary-soft-hover`, `--hu-primary-soft-fg` |
 | Durum | `--hu-{success,warning,danger,info}`, `…-hover`, `…-contrast`, `…-soft`, `…-fg` |
 | Yüzey ve metin | `--hu-bg`, `--hu-surface`, `--hu-surface-2`, `--hu-surface-3`, `--hu-border`, `--hu-border-strong`, `--hu-text`, `--hu-text-muted`, `--hu-text-subtle` |
 | Tipografi | `--hu-font-sans`, `--hu-font-mono`, `--hu-text-{xs,sm,md,lg,xl,2xl,3xl}` |
@@ -1802,3 +1827,13 @@ Bütün renk ve ölçüler CSS değişkenidir. Stil import'unun **altında** `:r
   --hu-radius-md: 8px;
 }
 ```
+
+Kontrast (WCAG AA): yazılar zeminle en az 4.5:1 olmalı. Marka rengini değiştirirken iki koşula
+bakın:
+
+- `--hu-primary` dolgu rengidir; üzerindeki `--hu-primary-fg` (genelde beyaz) ile 4.5:1 sağlamalı.
+- `--hu-primary-text`, ana rengin yazı olarak kullanıldığı yerlerin rengidir: bağlantılar,
+  ghost/outline/link düğmeler ve seçili sekme. Bu renk yüzeyle 4.5:1 sağlamalı.
+
+Açık temada ikisi aynı renk olabilir. Koyu temada genelde aynı renk ikisini birden sağlayamaz;
+`--hu-primary-text` için daha açık bir ton verin.

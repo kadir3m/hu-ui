@@ -109,7 +109,7 @@
   transition: transform var(--hu-transition);
 
   .hu-select--open & {
-    color: var(--hu-primary);
+    color: var(--hu-primary-text);
     transform: rotate(180deg);
   }
 }
@@ -176,7 +176,7 @@
   }
 
   &:focus-within {
-    color: var(--hu-primary);
+    color: var(--hu-primary-text);
     background: var(--_panel-bg);
     border-color: color-mix(in srgb, var(--hu-primary) 45%, transparent);
   }
@@ -250,7 +250,7 @@
     background: var(--hu-primary-soft);
 
     .hu-select__option-icon {
-      color: var(--hu-primary);
+      color: var(--hu-primary-text);
     }
   }
 
@@ -284,7 +284,7 @@
 
 .hu-select__check {
   flex-shrink: 0;
-  color: var(--hu-primary);
+  color: var(--hu-primary-text);
 }
 
 .hu-select__empty {

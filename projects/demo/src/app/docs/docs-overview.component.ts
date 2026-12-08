@@ -80,7 +80,7 @@ import { DOCS, DOC_CATEGORIES } from './doc-registry';
       justify-content: center;
       width: 2.25rem;
       height: 2.25rem;
-      color: var(--hu-primary);
+      color: var(--hu-primary-text);
       background: var(--hu-primary-soft);
       border-radius: var(--hu-radius-md);
     }

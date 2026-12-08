@@ -99,7 +99,7 @@ const FACULTY: HuOrgChartNode<number> = {
     </app-doc-page>
   `,
   styles: `
-    .unit-icon { color: var(--hu-primary); }
+    .unit-icon { color: var(--hu-primary-text); }
     .unit-name { font-size: var(--hu-text-sm); }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

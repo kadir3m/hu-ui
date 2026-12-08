@@ -52,7 +52,7 @@ import { HuAgendaCategory, HuAgendaEvent } from './agenda.types';
           </hu-form-field>
           @if (!allDay()) {
             <hu-form-field label="Saat" class="hu-agenda-editor__time">
-              <input huInput type="time" step="300" [value]="startTime()" (change)="onStartTime($any($event.target).value)" />
+              <input huInput inputmode="numeric" autocomplete="off" maxlength="5" placeholder="ss:dd" [value]="startTime()" (change)="onStartTime($event)" />
             </hu-form-field>
           }
         </div>
@@ -62,7 +62,7 @@ import { HuAgendaCategory, HuAgendaEvent } from './agenda.types';
           </hu-form-field>
           @if (!allDay()) {
             <hu-form-field label="Saat" class="hu-agenda-editor__time">
-              <input huInput type="time" step="300" [value]="endTime()" (change)="endTime.set($any($event.target).value)" />
+              <input huInput inputmode="numeric" autocomplete="off" maxlength="5" placeholder="ss:dd" [value]="endTime()" (change)="onEndTime($event)" />
             </hu-form-field>
           }
         </div>
@@ -177,7 +177,13 @@ export class HuAgendaEditor {
     this.endDate.set(new Date(startOfDay(date).getTime() + Math.max(0, diff)));
   }
 
-  protected onStartTime(value: string): void {
+  /**
+   * Saat, tarih kutusu gibi serbest metinle girilir ve kutudan çıkınca / Enter'da okunur.
+   * (Tarayıcının `type="time"` kutusu bir hane silinince tüm değeri boşaltıyordu.)
+   */
+  protected onStartTime(event: Event): void {
+    const value = this.readTime(event, this.startTime());
+    if (!value || value === this.startTime()) return;
     const before = this.range();
     const duration = before.end.getTime() - before.start.getTime();
     this.startTime.set(value);
@@ -186,6 +192,29 @@ export class HuAgendaEditor {
       this.endDate.set(startOfDay(end));
       this.endTime.set(toTimeValue(end));
     }
+  }
+
+  protected onEndTime(event: Event): void {
+    const value = this.readTime(event, this.endTime());
+    if (value) this.endTime.set(value);
+  }
+
+  /**
+   * "9", "930", "0930", "9:30", "9.30" → "09:30". Geçersizse kutuya son geçerli saati
+   * geri yazar ve null döner; geçerliyse kutuyu "ss:dd" biçimine getirir.
+   */
+  private readTime(event: Event, fallback: string): string | null {
+    const input = event.target as HTMLInputElement;
+    const match = /^(\d{1,2})(?:[:.]?(\d{2}))?$/.exec(input.value.trim());
+    const hours = match ? Number(match[1]) : NaN;
+    const minutes = match ? Number(match[2] ?? 0) : NaN;
+    if (!(hours < 24 && minutes < 60)) {
+      input.value = fallback;
+      return null;
+    }
+    const value = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+    input.value = value;
+    return value;
   }
 
   protected submit(): void {

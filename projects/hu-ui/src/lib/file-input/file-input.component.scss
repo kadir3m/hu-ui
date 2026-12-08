@@ -167,7 +167,7 @@
 }
 
 a.hu-file-input__name {
-  color: var(--hu-primary);
+  color: var(--hu-primary-text);
   text-decoration: none;
 
   &:hover {
@@ -215,7 +215,7 @@ a.hu-file-input__name {
 
 .hu-file-input__drop {
   font-weight: 500;
-  color: var(--hu-primary);
+  color: var(--hu-primary-text);
 }
 
 .hu-file-input__hint {

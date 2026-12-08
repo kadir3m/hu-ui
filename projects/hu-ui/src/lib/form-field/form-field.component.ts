@@ -37,7 +37,7 @@ export class HuSuffix {}
   providers: [{ provide: HU_FORM_FIELD, useExisting: HuFormField }],
   template: `
     @if (label()) {
-      <label class="hu-field__label" [attr.for]="control()?.id()" [attr.id]="control() ? control()!.id() + '-label' : null">
+      <label class="hu-field__label" [attr.for]="control()?.id()" [attr.id]="labelId()">
         {{ label() }}
         @if (required()) {
           <span class="hu-field__required" aria-hidden="true">*</span>
@@ -95,6 +95,11 @@ export class HuFormField implements HuFormFieldParent {
     const control = this.control();
     if (control?.hasControl) return control.controlErrorVisible() && !!this.errorText();
     return !!this.error();
+  });
+
+  readonly labelId = computed(() => {
+    const control = this.control();
+    return this.label() && control ? `${control.id()}-label` : null;
   });
 
   readonly describedBy = computed(() => {

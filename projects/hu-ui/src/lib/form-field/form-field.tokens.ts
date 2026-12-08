@@ -5,6 +5,14 @@ import { ValidationErrors } from '@angular/forms';
 export interface HuFormFieldParent {
   readonly describedBy: Signal<string | null>;
   readonly showError: Signal<boolean>;
+  /**
+   * Görünen etiketin id'si (etiket yoksa null). `<label for>` yalnızca input, button gibi
+   * öğeleri etiketler; div tabanlı kontroller (combobox, radiogroup, editor) bunu
+   * `aria-labelledby` ile bağlamalıdır.
+   */
+  readonly labelId: Signal<string | null>;
+  /** Alan zorunlu mu? Kontroller `aria-required` olarak yansıtır (yıldız ekran okuyucudan gizlidir). */
+  readonly required: Signal<boolean>;
 }
 
 export const HU_FORM_FIELD = new InjectionToken<HuFormFieldParent>('HU_FORM_FIELD');

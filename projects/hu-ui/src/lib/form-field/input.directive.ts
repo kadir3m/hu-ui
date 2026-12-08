@@ -22,6 +22,7 @@ export type HuInputSize = 'sm' | 'md' | 'lg';
     '[class.hu-input--invalid]': 'isInvalid()',
     '[attr.aria-invalid]': 'isInvalid() || null',
     '[attr.aria-describedby]': 'field?.describedBy() ?? null',
+    '[attr.aria-required]': 'field?.required() || null',
   },
 })
 export class HuInput implements HuFormFieldControl, DoCheck {

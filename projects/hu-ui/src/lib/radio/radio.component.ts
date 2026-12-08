@@ -111,7 +111,7 @@ export class HuRadio<T = string> {
     '[attr.aria-labelledby]': 'labelledBy()',
     '[attr.aria-describedby]': 'field?.describedBy() ?? null',
     '[attr.aria-invalid]': 'isInvalid() || null',
-    '[attr.aria-required]': 'required() || null',
+    '[attr.aria-required]': 'required() || field?.required() || null',
     '[attr.aria-disabled]': 'isDisabled() || null',
     '[class.hu-radio-group--invalid]': 'isInvalid()',
   },
@@ -148,7 +148,7 @@ export class HuRadioGroup<T = string> implements ControlValueAccessor, HuFormFie
   private readonly formDisabled = signal(false);
   readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
   /** Form alanının label'ı grubu adlandırsın. */
-  protected readonly labelledBy = computed(() => (this.field ? `${this.id()}-label` : null));
+  protected readonly labelledBy = computed(() => this.field?.labelId() ?? null);
 
   // --- HuFormFieldControl -----------------------------------------------------------
   private ngControl: NgControl | null | undefined;

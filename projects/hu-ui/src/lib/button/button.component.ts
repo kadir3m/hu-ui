@@ -3,10 +3,12 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  afterNextRender,
   booleanAttribute,
   computed,
   inject,
   input,
+  isDevMode,
 } from '@angular/core';
 import { HuSpinner } from '../spinner/spinner.component';
 
@@ -67,7 +69,21 @@ const DEFAULT_COLOR: Record<HuButtonVariant, HuButtonColor> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HuButton {
-  protected readonly isButton = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName === 'BUTTON';
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  protected readonly isButton = this.host.tagName === 'BUTTON';
+
+  constructor() {
+    // Yalnızca ikon içeren düğme, adı yoksa ekran okuyucuda sadece "düğme" diye okunur
+    if (isDevMode()) {
+      afterNextRender(() => {
+        const el = this.host;
+        const named = el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title');
+        if (this.iconOnly() && !named && !el.textContent?.trim()) {
+          console.warn('[hu-button] iconOnly düğmenin erişilebilir adı yok; aria-label verin.', el);
+        }
+      });
+    }
+  }
 
   readonly variant = input<HuButtonVariant>('solid');
   /** Verilmezse: solid/soft/link → primary, outline/ghost → neutral. */

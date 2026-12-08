@@ -178,6 +178,8 @@
   [id]="id()"
   [attr.contenteditable]="editable() ? 'true' : 'false'"
   [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-labelledby]="ariaLabel() ? null : (field?.labelId() ?? null)"
+  [attr.aria-required]="field?.required() || null"
   [attr.aria-describedby]="field?.describedBy() ?? null"
   [attr.aria-invalid]="isInvalid() || null"
   [attr.aria-readonly]="readonly() || null"

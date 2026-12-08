@@ -54,7 +54,7 @@ import { huUniqueId } from '../core/unique-id';
     </label>
   `,
   styleUrl: './checkbox.component.scss',
-  host: { class: 'hu-checkbox' },
+  host: { class: 'hu-checkbox', '[attr.aria-label]': 'null' },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

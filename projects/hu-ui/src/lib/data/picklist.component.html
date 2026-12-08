@@ -75,7 +75,7 @@
             }
           </li>
         } @empty {
-          <li class="hu-picklist__empty" role="presentation">{{ query()[side] ? 'Sonuç bulunamadı' : emptyMessage() }}</li>
+          <li class="hu-picklist__empty" role="option" aria-disabled="true" aria-selected="false">{{ query()[side] ? 'Sonuç bulunamadı' : emptyMessage() }}</li>
         }
       </ul>
       @if (side === 'target' && reorder()) {

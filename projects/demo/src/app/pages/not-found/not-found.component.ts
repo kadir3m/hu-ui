@@ -26,7 +26,7 @@ import { HuButton, HuIcon } from '@ucme-ui/angular';
       font-size: 4rem;
       font-weight: 800;
       line-height: 1;
-      color: var(--hu-primary);
+      color: var(--hu-primary-text);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

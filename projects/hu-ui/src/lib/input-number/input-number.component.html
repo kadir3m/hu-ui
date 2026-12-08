@@ -32,6 +32,7 @@
     [class.hu-input-number__input--suffix]="!!suffix()"
     [attr.aria-invalid]="isInvalid() || null"
     [attr.aria-describedby]="field?.describedBy() ?? null"
+    [attr.aria-required]="field?.required() || null"
     [attr.aria-label]="ariaLabel() || null"
     [attr.aria-valuenow]="value()"
     [attr.aria-valuemin]="min()"

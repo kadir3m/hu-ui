@@ -107,7 +107,7 @@ export type HuTabsVariant = 'line' | 'pills';
       border-bottom: 2px solid transparent;
     }
     .hu-tabs[data-variant='line'] .hu-tabs__tab[aria-selected='true'] {
-      color: var(--hu-primary);
+      color: var(--hu-primary-text);
       border-bottom-color: var(--hu-primary);
     }
     .hu-tabs[data-variant='pills'] .hu-tabs__list {

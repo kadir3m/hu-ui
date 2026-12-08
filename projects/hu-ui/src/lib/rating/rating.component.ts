@@ -44,7 +44,7 @@ export type HuRatingSize = 'sm' | 'md' | 'lg';
         }
       </span>
     } @else {
-      <span class="hu-rating__stars" role="radiogroup" [id]="id()" [attr.aria-labelledby]="labelledBy()" [attr.aria-label]="labelledBy() ? null : ariaLabel()" (mouseleave)="hover.set(0)">
+      <span class="hu-rating__stars" role="radiogroup" [id]="id()" [attr.aria-required]="field?.required() || null" [attr.aria-labelledby]="labelledBy()" [attr.aria-label]="labelledBy() ? null : ariaLabel()" (mouseleave)="hover.set(0)">
         @for (i of stars(); track i) {
           <label
             class="hu-rating__star"
@@ -117,7 +117,7 @@ export class HuRating implements ControlValueAccessor, HuFormFieldControl, DoChe
   protected readonly stars = computed(() => Array.from({ length: Math.max(1, this.max()) }, (_, i) => i + 1));
   protected readonly display = computed(() => this.hover() || Math.round(this.value() ?? 0));
   protected readonly iconSize = computed(() => ({ sm: 16, md: 22, lg: 30 })[this.size()]);
-  protected readonly labelledBy = computed(() => (this.field ? `${this.id()}-label` : null));
+  protected readonly labelledBy = computed(() => this.field?.labelId() ?? null);
   protected readonly readonlyLabel = computed(() => {
     const v = (this.value() ?? 0).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
     return `${this.ariaLabel()}: ${v} / ${this.max()}`;

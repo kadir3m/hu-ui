@@ -16,7 +16,7 @@ export type HuSpinnerSize = 'sm' | 'md' | 'lg';
       display: inline-flex;
       width: 1.25rem;
       height: 1.25rem;
-      color: var(--hu-primary);
+      color: var(--hu-primary-text);
       flex-shrink: 0;
     }
     .hu-spinner[data-size='sm'] { width: 1rem; height: 1rem; }

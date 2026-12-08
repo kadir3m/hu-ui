@@ -13,7 +13,7 @@
           <h3 class="hu-table__title">{{ title() }}</h3>
         }
         @if (searchable()) {
-          <div class="hu-table__search" role="search">
+          <div class="hu-table__search" role="search" [attr.aria-label]="title() ? title() + ' içinde ara' : 'Tabloda ara'">
             <hu-icon name="search" [size]="16" />
             <input
               type="search"
@@ -154,8 +154,10 @@
                 {{ col.header }}
                 <hu-icon [name]="sortIcon(col)" [size]="14" />
               </button>
-            } @else {
+            } @else if (col.header) {
               {{ col.header }}
+            } @else {
+              <span class="hu-sr-only">İşlemler</span>
             }
           </th>
         }

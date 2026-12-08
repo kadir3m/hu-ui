@@ -122,10 +122,9 @@
     z-index: 4;
   }
 
-  // Geçmiş: hafif soluk, metin yine okunur
+  // Geçmiş: renk soluklaşır; saydamlık verilmez ki metin kontrastı düşmesin
   &--past {
     filter: saturate(0.55);
-    opacity: 0.85;
   }
 
   &--dragging {
@@ -157,24 +156,25 @@
   }
 }
 
-// Tüm gün / çok günlü: dolu renkli şerit
+// Tüm gün / çok günlü: renkli şerit. Açık tonlu zemin + koyu yazı; kayıt rengi ne olursa
+// olsun (sarı, açık mavi…) metin okunur. Rengi soldaki kalın kenar taşır.
 .hu-agenda__event--block {
-  color: #fff;
-  background: var(--_c);
+  color: var(--hu-text);
+  background: color-mix(in srgb, var(--_c) 20%, var(--hu-surface));
+  box-shadow: inset 3px 0 0 var(--_c);
 
   &::before {
     content: none;
   }
 
   &:hover {
-    background: color-mix(in srgb, var(--_c) 85%, #000);
+    background: color-mix(in srgb, var(--_c) 30%, var(--hu-surface));
   }
 }
 
 .hu-agenda__chip-time {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
-  opacity: 0.8;
 }
 
 .hu-agenda__chip-title {
@@ -393,7 +393,6 @@
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
-  opacity: 0.85;
 }
 
 .hu-agenda__resize {
@@ -610,7 +609,7 @@
   font-variant-numeric: tabular-nums;
 
   .hu-agenda__list-day--today & {
-    color: var(--hu-primary);
+    color: var(--hu-primary-text);
   }
 }
 

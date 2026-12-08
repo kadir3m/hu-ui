@@ -152,7 +152,9 @@ export class HuFileInput implements ControlValueAccessor, HuFormFieldControl, Do
   });
 
   protected readonly describedBy = computed(() => {
-    const ids = [this.field?.describedBy(), this.hintText() ? this.hintId() : null, this.message() ? this.messageId() : null];
+    // İpucu yalnızca dosya yokken ekranda; görünmeyen öğeye bağlanmasın
+    const hint = this.hintText() && !this.display() && !this.dragging();
+    const ids = [this.field?.describedBy(), hint ? this.hintId() : null, this.message() ? this.messageId() : null];
     return ids.filter(Boolean).join(' ') || null;
   });
 

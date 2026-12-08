@@ -56,7 +56,7 @@
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  color: var(--hu-primary);
+  color: var(--hu-primary-text);
   background: var(--hu-surface);
   border-radius: var(--hu-radius-full);
   box-shadow: var(--hu-shadow-sm);
@@ -69,7 +69,7 @@
 
 .hu-file-upload__browse {
   font-weight: 600;
-  color: var(--hu-primary);
+  color: var(--hu-primary-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

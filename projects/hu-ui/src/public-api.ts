@@ -15,6 +15,7 @@ export * from './lib/button/button.component';
 export * from './lib/button/button-group.component';
 export * from './lib/form-field/form-field.tokens';
 export * from './lib/form-field/input.directive';
+export * from './lib/form-field/focus-invalid.directive';
 export * from './lib/form-field/form-field.component';
 export * from './lib/checkbox/checkbox.component';
 export * from './lib/switch/switch.component';

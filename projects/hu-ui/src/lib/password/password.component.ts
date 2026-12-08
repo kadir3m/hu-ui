@@ -86,6 +86,7 @@ export function huPasswordStrength(value: string): number {
         [attr.placeholder]="placeholder() ?? null"
         [attr.aria-invalid]="isInvalid() || null"
         [attr.aria-describedby]="describedBy()"
+        [attr.aria-required]="field?.required() || null"
         [attr.aria-label]="ariaLabel() || null"
         [class.hu-input--invalid]="isInvalid()"
         [value]="value()"
@@ -192,7 +193,7 @@ export class HuPassword implements ControlValueAccessor, Validator, HuFormFieldC
   protected readonly strengthLabel = computed(() => STRENGTH_LABELS[this.strength()]);
   protected readonly ruleState = computed(() => this.rules().map((r) => ({ label: r.label, ok: r.test(this.value() ?? '') })));
   protected readonly describedBy = computed(() => {
-    const ids = [this.field?.describedBy(), this.feedback() && this.value() ? this.meterId : null, this.showRules() ? this.rulesId : null];
+    const ids = [this.field?.describedBy(), this.feedback() && this.value() ? this.meterId : null, this.showRules() && (this.value() || this.rulesAlways()) ? this.rulesId : null];
     return ids.filter(Boolean).join(' ') || null;
   });
 

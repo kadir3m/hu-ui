@@ -44,10 +44,12 @@
   --hu-border-strong: var(--hu-gray-300);
   --hu-text: var(--hu-gray-900);
   --hu-text-muted: #5b5b64;
-  --hu-text-subtle: #8a8a93;
+  --hu-text-subtle: #6b6b74; // beyaz ve gri zeminlerde en az 4.5:1 (WCAG AA)
 
   // --- Birincil (marka) ------------------------------------------------------
   --hu-primary: var(--hu-red-600);
+  // Ana renk yazı olarak (bağlantı, ghost/outline düğme, seçili sekme). Koyu temada daha açık ton.
+  --hu-primary-text: var(--hu-primary);
   --hu-primary-hover: var(--hu-red-700);
   --hu-primary-active: var(--hu-red-800);
   --hu-primary-fg: #ffffff;
@@ -157,11 +159,13 @@
   --hu-border-strong: var(--hu-gray-700);
   --hu-text: #f4f4f5;
   --hu-text-muted: #b4b4bc;
-  --hu-text-subtle: #85858f;
+  --hu-text-subtle: #93939c; // koyu yüzeylerde en az 4.5:1 (WCAG AA)
 
-  --hu-primary: #e0364e;
-  --hu-primary-hover: #e9546a;
-  --hu-primary-active: #f07184;
+  // Dolgu: beyaz yazıyla en az 4.5:1 (WCAG AA). Yazı olarak kullanımda --hu-primary-text.
+  --hu-primary: #d42a43;
+  --hu-primary-hover: #c4233b;
+  --hu-primary-active: #b51f36;
+  --hu-primary-text: #f06478;
   --hu-primary-fg: #ffffff;
   --hu-primary-soft: color-mix(in srgb, var(--hu-red-500) 16%, transparent);
   --hu-primary-soft-hover: color-mix(in srgb, var(--hu-red-500) 24%, transparent);
@@ -179,12 +183,12 @@
   --hu-warning-fg: #fcd34d;
   --hu-danger: #ef4444;
   --hu-danger-hover: #f87171;
-  --hu-danger-contrast: #ffffff;
+  --hu-danger-contrast: #1c0606; // koyu temada açık kırmızı zemin: beyaz 3.8:1 kalıyordu
   --hu-danger-soft: color-mix(in srgb, #ef4444 14%, transparent);
   --hu-danger-fg: #fca5a5;
   --hu-info: #3b82f6;
   --hu-info-hover: #60a5fa;
-  --hu-info-contrast: #ffffff;
+  --hu-info-contrast: #04122b; // koyu temada açık mavi zemin: beyaz 3.7:1 kalıyordu
   --hu-info-soft: color-mix(in srgb, #3b82f6 14%, transparent);
   --hu-info-fg: #93c5fd;
 

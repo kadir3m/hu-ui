@@ -2,6 +2,7 @@ import { HuCard, HuCardActions, HuCardFooter, HuCardMedia } from './card/card.co
 import { HuDialog, HuDialogFooter } from './dialog/dialog.component';
 import { HuFormField, HuPrefix, HuSuffix } from './form-field/form-field.component';
 import { HuInput } from './form-field/input.directive';
+import { HuFocusInvalid } from './form-field/focus-invalid.directive';
 import { HuShell, HuShellLogo, HuSidebarFooter, HuTopbarEnd, HuTopbarStart } from './layout/shell.component';
 import { HuDropdown, HuDropdownHeaderSlot, HuDropdownTrigger } from './dropdown/dropdown.component';
 import { HuCellDef, HuRowDetail, HuTable, HuTableBulkActions, HuTableToolbar } from './table/table.component';
@@ -22,7 +23,7 @@ import { HuCarousel, HuCarouselItem } from './media/carousel.component';
  *
  * @example imports: [HU_FORM_FIELD_IMPORTS, HU_TABLE_IMPORTS]
  */
-export const HU_FORM_FIELD_IMPORTS = [HuFormField, HuInput, HuPrefix, HuSuffix] as const;
+export const HU_FORM_FIELD_IMPORTS = [HuFormField, HuInput, HuPrefix, HuSuffix, HuFocusInvalid] as const;
 export const HU_CARD_IMPORTS = [HuCard, HuCardActions, HuCardFooter, HuCardMedia] as const;
 export const HU_DIALOG_IMPORTS = [HuDialog, HuDialogFooter] as const;
 export const HU_DROPDOWN_IMPORTS = [HuDropdown, HuDropdownTrigger, HuDropdownHeaderSlot] as const;

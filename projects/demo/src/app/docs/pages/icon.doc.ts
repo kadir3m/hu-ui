@@ -42,7 +42,7 @@ import { DocPage } from '../doc-page.component';
     </app-doc-page>
   `,
   styles: `
-    .primary { color: var(--hu-primary); }
+    .primary { color: var(--hu-primary-text); }
     .danger { color: var(--hu-danger); }
     .search { max-width: 20rem; margin-bottom: var(--hu-space-4); }
     .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: var(--hu-space-2); }
